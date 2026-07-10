@@ -228,19 +228,18 @@ Au prochain lancement, seule l'étape 3 est nécessaire — la base est recharg�
 Le projet suit le workflow Scribe (main / dev / feature branches, pull requests) :
 
 ```
-main ◄── dev ◄── feature/jalon1-corpus
-                  feature/jalon2-indexation
-                  feature/jalon3-retrieval
-                  feature/jalon4-generation
-                  feature/jalon5-interface
-                  feature/jalon6-ameliorations
-                  feature/option-a-legifrance-api
+main ◄── dev ◄── feature/corpus-loader
+                  feature/indexation
+                  feature/retrieval
+                  feature/generation
+                  feature/cli-interface
+                  feature/docs
 ```
 
 | Pratique | Détail |
 |----------|--------|
 | Branches | Une branche feature par jalon, merge `--no-ff` dans dev puis main |
-| Tags | `v1.0.0` (pipeline complet), `v1.1.0` (améliorations), `v1.2.0` (API Légifrance) |
+| Tags | `v1.0.0` (pipeline complet), `v1.1.0` (documentation) |
 | Secrets | Aucun dans l'historique Git. `.env` dans `.gitignore`, `.env.example` fourni |
 | Commits | Messages conventionnels (`feat`, `fix`, `docs`) |
 
