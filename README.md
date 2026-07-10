@@ -26,26 +26,7 @@ Répond en langage naturel aux questions sur le Code du travail, cite systémati
 
 Le pipeline suit le schéma classique RAG en deux phases distinctes :
 
-```
-┌───────────────── INDEXATION (exécutée une seule fois) ─────────────────┐
-│                                                                         │
-│   API Légifrance         Loader              Indexer                    │
-│   (OAuth2 PISTE)  ──▶  (nettoyage HTML,  ──▶  (embedding          ──▶ │ ChromaDB
-│   fetch_corpus.py        normalisation,        multilingue,            │ (disque)
-│                          enrichissement)       métadonnées)            │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
-
-┌───────────────── INTERROGATION (à chaque question) ────────────────────┐
-│                                                                         │
-│   Question       Retriever            Generator           Réponse      │
-│   utilisateur ──▶ (embedding      ──▶  (prompt strict ──▶  + citations │
-│                    + cosine search      + contexte          + sources   │
-│                    + hybride si n°      numéroté            + scores    │
-│                    article détecté)     + Groq LLM)         + avertis.) │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+![Architecture RAG](docs/architecture.png)
 
 Le retrieval vectoriel renvoie toujours un top-k : le **seuil de confiance** (calibré à 0.04) filtre les cas où aucun chunk n'est pertinent, évitant de générer des réponses à partir d'articles sans rapport avec la question.
 
